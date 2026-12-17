@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#050b14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Jarvis</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg"></div>
+<header id="top">
+  <div class="brand"><span class="dot" id="dot"></span><b id="brand">JARVIS</b></div>
+  <div class="topr"><span id="status"></span><button id="btnSet" class="ib" aria-label="Einstellungen">⚙</button></div>
+</header>
+
+<main>
+  <section id="tab-chat" class="tab on">
+    <div id="msgs" aria-live="polite"></div>
+    <form id="chatForm" autocomplete="off">
+      <button type="button" id="chatMic" class="ib big" aria-label="Diktieren">🎙</button>
+      <input id="chatIn" type="text" placeholder="Schreib mir etwas …" enterkeyhint="send">
+      <button type="submit" id="chatSend" class="ib big acc" aria-label="Senden">➤</button>
+    </form>
+  </section>
+
+  <section id="tab-voice" class="tab">
+    <h1 class="title" id="vTitle">JARVIS</h1>
+    <p class="subt">Just a rather very intelligent system</p>
+    <div id="orbWrap"><div id="orb" data-s="idle"><svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs>
+        <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#e9fbff"/><stop offset="38%" stop-color="#7fe3ff"/><stop offset="100%" stop-color="#1b7fb0"/></radialGradient>
+        <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%"><stop offset="55%" stop-color="#3cc8ff" stop-opacity="0"/><stop offset="100%" stop-color="#3cc8ff" stop-opacity=".35"/></radialGradient>
+      </defs>
+      <g class="ring r1"><circle cx="100" cy="100" r="97" fill="none" stroke="#3cc8ff" stroke-opacity=".55" stroke-width=".8" stroke-dasharray="1.2 5.2"/></g>
+      <g class="ring r2"><circle cx="100" cy="100" r="86" fill="none" stroke="#3cc8ff" stroke-width="2.2" stroke-dasharray="70 26 14 40 30 22" stroke-linecap="round"/></g>
+      <g class="ring r3"><circle cx="100" cy="100" r="72" fill="none" stroke="#9be7ff" stroke-opacity=".8" stroke-width="1.2" stroke-dasharray="3 7 28 12"/></g>
+      <circle cx="100" cy="100" r="60" fill="none" stroke="#3cc8ff" stroke-opacity=".28" stroke-width=".8"/>
+      <circle class="halo" cx="100" cy="100" r="54" fill="url(#haloGrad)"/>
+      <circle class="core" cx="100" cy="100" r="34" fill="url(#coreGrad)"/>
+      <circle cx="100" cy="100" r="34" fill="none" stroke="#bff2ff" stroke-opacity=".7" stroke-width="1"/>
+    </svg></div></div>
+    <p id="vState">Tippe, um zu sprechen</p>
+    <p id="vHeard"></p>
+    <p id="vAnswer"></p>
+    <button id="vBtn" class="cta">Sprechen</button>
+    <label class="chk small"><input type="checkbox" id="vLoop" checked> Gespräch fortsetzen (hört nach meiner Antwort wieder zu)</label>
+  </section>
+
+  <section id="tab-radar" class="tab">
+    <canvas id="radarScope" class="map"></canvas>
+    <div id="radarMap" class="map" hidden></div>
+    <div class="tm-ui bar rbar"><span id="radarInfo">Flugradar</span>
+      <div class="rrow"><label id="radarRadWrap"><select id="radarRad"><option value="25">25 km</option><option value="50">50 km</option><option value="100">100 km</option><option value="200">200 km</option></select></label><span class="sp"></span><button id="radarMode" class="chip">Karte</button><button id="radarLoc" class="chip">Mein Standort</button></div></div>
+    <div class="tm-ui zoom" hidden><button id="rZoomIn" class="ib">+</button><button id="rZoomOut" class="ib">−</button></div>
+    <div id="planeSheet" class="sheet tm-ui" hidden></div>
+  </section>
+
+  <section id="tab-earth" class="tab">
+    <canvas id="globe"></canvas>
+    <div id="flat" class="map" hidden></div>
+    <div id="pin" class="pin" hidden><span></span></div>
+    <form id="earthForm" class="tm-ui search" autocomplete="off"><input id="earthIn" type="search" placeholder="Ort suchen, z. B. Florida" enterkeyhint="search"><button class="ib acc" aria-label="Suchen">🔍</button></form>
+    <div class="tm-ui side"><button id="eLoc" class="ib" aria-label="Mein Standort">◎</button><button id="eLight" class="ib" aria-label="Tag und Nacht">☀</button><button id="eIn" class="ib">+</button><button id="eOut" class="ib">−</button></div>
+    <div id="earthLoad" class="tm-ui note"></div>
+    <div id="placeCard" class="sheet tm-ui" hidden></div>
+  </section>
+
+  <section id="tab-pc" class="tab">
+    <div class="pad" id="pcBody"></div>
+  </section>
+</main>
+
+<nav id="nav">
+  <button data-tab="chat" class="on"><i>💬</i><span>Chat</span></button>
+  <button data-tab="voice"><i>🎙</i><span>Sprache</span></button>
+  <button data-tab="radar"><i>✈</i><span>Radar</span></button>
+  <button data-tab="earth"><i>🌍</i><span>Erde</span></button>
+  <button data-tab="pc"><i>🖥</i><span>PC</span></button>
+</nav>
+
+<div id="settings" class="modal" hidden>
+  <div class="panel">
+    <div class="ph"><b>Einstellungen</b><button id="setClose" class="ib">✕</button></div>
+    <div class="pb">
+      <h3>Gehirn</h3>
+      <label>Gemini-Schlüssel<input id="s_key" type="password" autocomplete="off" placeholder="AIza… oder AQ.…"></label>
+      <p class="hint">Kostenlos bei aistudio.google.com. Der Schlüssel bleibt nur auf diesem Handy.</p>
+      <h3>Name</h3>
+      <label>Wie heiße ich?<input id="s_name" type="text" placeholder="Jarvis"></label>
+      <label>Wie soll ich dich ansprechen?<input id="s_addr" type="text" placeholder="Sir"></label>
+      <h3>Stimme</h3>
+      <label class="chk"><input type="checkbox" id="s_speak"> Antworten im Chat auch vorlesen</label>
+      <label class="chk"><input type="checkbox" id="s_fishOn"> Fish-Audio-Stimme benutzen</label>
+      <label>Fish-Schlüssel<input id="s_fishKey" type="password" autocomplete="off" placeholder="sk-fish-…"></label>
+      <label>Stimmen-ID<input id="s_fishVoice" type="text" autocomplete="off"></label>
+      <label>Modell<select id="s_fishModel"><option value="s2.1-pro-free">s2.1-pro-free (kostenloses Kontingent)</option><option value="s2.1-pro">s2.1-pro</option><option value="s1">s1</option></select></label>
+      <button id="s_voiceTest" class="chip">Stimme testen</button>
+      <h3>PC verbinden</h3>
+      <label>PC-Adresse<input id="s_pcUrl" type="url" autocomplete="off" placeholder="https://mein-pc.tailxxxx.ts.net"></label>
+      <label>Kopplungscode<input id="s_pcCode" type="password" autocomplete="off" placeholder="steht in Jarvis am PC unter Einstellungen"></label>
+      <p class="hint">Siehe Anleitung „Handy mit PC verbinden“. Ohne Verbindung laufen Chat, Sprache, Radar und Erde trotzdem.</p>
+      <h3>E-Mail (optional, über den PC)</h3>
+      <label>Anbieter<select id="s_mailHost"><option value="imap.gmail.com">Gmail</option><option value="imap.gmx.net">GMX</option><option value="imap.web.de">Web.de</option><option value="imap.mail.yahoo.com">Yahoo</option></select></label>
+      <label>Adresse<input id="s_mailUser" type="text" autocomplete="off"></label>
+      <label>App-Passwort<input id="s_mailPass" type="password" autocomplete="off"></label>
+      <p class="hint">Mail-Inhalte gehen zum Zusammenfassen an Google (Gemini).</p>
+      <button id="s_reset" class="chip warn">Alles auf diesem Handy zurücksetzen</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+<script src="tmap.js"></script>
+<script src="globe.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
